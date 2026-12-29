@@ -26,9 +26,9 @@ import personalPortfolioImg from '../assets/clips/personal-portfolio.jpg';
 
 // Home page groups, in display order. `columns` is the desktop width out of 4.
 export const projectGroups: ProjectGroup[] = [
-  { category: 'games', heading: 'PLACEHOLDER: Games', columns: 4 },
-  { category: 'robotics', heading: 'PLACEHOLDER: Robotics', columns: 3 },
-  { category: 'software', heading: 'PLACEHOLDER: Software', columns: 1 },
+  { category: 'games', heading: 'GameDev', columns: 4 },
+  { category: 'robotics', heading: 'Robotics & Hardware', columns: 3 },
+  { category: 'software', heading: 'Other', columns: 1 },
 ];
 
 export const projects: Project[] = [

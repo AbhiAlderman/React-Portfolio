@@ -14,17 +14,28 @@ export const ProjectMedia = ({ image, clip }: ProjectMediaProps) => {
   // Play only while on screen, and never for visitors who ask for reduced motion.
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!video) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let isVisible = false;
+    const updatePlayback = () => {
+      if (isVisible && !reducedMotion.matches) video.play().catch(() => {});
+      else video.pause();
+    };
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) video.play().catch(() => {});
-        else video.pause();
+        isVisible = entry.isIntersecting;
+        updatePlayback();
       },
       { threshold: 0.25 }
     );
     observer.observe(video);
-    return () => observer.disconnect();
+    reducedMotion.addEventListener('change', updatePlayback);
+    return () => {
+      reducedMotion.removeEventListener('change', updatePlayback);
+      observer.disconnect();
+    };
   }, [clip]);
 
   if (!clip) return <img src={image} alt="" loading="lazy" className={mediaClass} />;

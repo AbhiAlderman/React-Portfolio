@@ -31,10 +31,18 @@ export const NavBar = () => {
         className={cn(
             "fixed w-full z-40 transition-all duration-300",
             isScrolled
-                ? "py-3 bg-background/90 backdrop-blur-md shadow-md border-b border-border"
-                : "py-5 bg-background/50"
+                ? "py-3 shadow-md border-b border-border"
+                : "py-5"
         )}
     >
+        {/* The blur needs its own layer: on the nav itself, it would trap the full-screen mobile menu inside the bar */}
+        <div
+            aria-hidden="true"
+            className={cn(
+                "absolute inset-0 -z-10 transition-all duration-300",
+                isScrolled ? "bg-background/90 backdrop-blur-md" : "bg-background/50"
+            )}
+        />
         <div className="container flex items-center justify-between">
             <a className="text-xl font-bold flex items-center hover:opacity-80 transition-opacity" href={isHomePage ? "#home" : "/"}>
                 <span className="relative z-10">

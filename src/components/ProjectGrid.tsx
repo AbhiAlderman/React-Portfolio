@@ -1,62 +1,63 @@
-import { useState, useMemo } from 'react';
+import type { CSSProperties } from 'react';
+import { projectGroups, projects } from '../data/projects';
+import type { Project, ProjectGroup } from '../types/project';
 import { ProjectCard } from './ProjectCard';
-import { projects } from '../data/projects';
-import type { Project } from '../types/project';
 
-type SortOption = 'featured' | 'date-desc' | 'date-asc';
+type Group = ProjectGroup & { projects: Project[] };
 
-// Sort projects based on selected option
-const sortProjects = (projects: Project[], sortBy: SortOption): Project[] => {
-  if (sortBy === 'featured') {
-    return [...projects]; // Return original order
-  }
+const TOTAL_COLUMNS = 4;
 
-  return [...projects].sort((a, b) => {
-    // ISO date strings (YYYY-MM-DD) are lexicographically sortable
-    const dateA = a.effectiveDate;
-    const dateB = b.effectiveDate;
+const sectionSpan = { 1: 'lg:col-span-1', 2: 'lg:col-span-2', 3: 'lg:col-span-3', 4: 'lg:col-span-4' };
+const cardColumns = { 1: 'lg:grid-cols-1', 2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' };
 
-    if (sortBy === 'date-desc') {
-      return dateB.localeCompare(dateA); // Newest first
-    } else {
-      return dateA.localeCompare(dateB); // Oldest first
-    }
-  });
-};
+// ISO date strings (YYYY-MM-DD) are lexicographically sortable
+const newestFirst = (a: Project, b: Project) => b.effectiveDate.localeCompare(a.effectiveDate);
 
-export const ProjectGrid = () => {
-  const [sortOption, setSortOption] = useState<SortOption>('featured');
+const groups: Group[] = projectGroups.map((group) => ({
+  ...group,
+  projects: projects.filter((project) => project.category === group.category).sort(newestFirst),
+}));
 
-  const sortedProjects = useMemo(
-    () => sortProjects(projects, sortOption),
-    [sortOption]
-  );
+// Put groups side by side until a row is full
+const rows = groups.reduce<Group[][]>((result, group) => {
+  const current = result[result.length - 1];
+  const used = current?.reduce((sum, item) => sum + item.columns, 0) ?? TOTAL_COLUMNS;
+  if (current && used + group.columns <= TOTAL_COLUMNS) current.push(group);
+  else result.push([group]);
+  return result;
+}, []);
 
-  return (
-    <div className="w-full space-y-6">
-      {/* Sort Controls */}
-      <div className="flex justify-center items-center gap-3">
-        <label htmlFor="project-sort" className="text-sm font-medium text-foreground/70">
-          Sort by:
-        </label>
-        <select
-          id="project-sort"
-          value={sortOption}
-          onChange={(e) => setSortOption(e.target.value as SortOption)}
-          className="px-4 py-2 rounded-lg border border-border bg-card text-foreground text-sm font-medium cursor-pointer transition-colors hover:border-accent focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+export const ProjectGrid = () => (
+  <div className="space-y-7">
+    {rows.map((row) => {
+      const cardRows = Math.max(...row.map((group) => Math.ceil(group.projects.length / group.columns)));
+      return (
+        <div
+          key={row[0].category}
+          // Groups in a row share row heights, so their cards line up
+          style={{ '--card-rows': cardRows, '--rows': cardRows + 1 } as CSSProperties}
+          className="space-y-7 lg:grid lg:grid-cols-4 lg:gap-x-5 lg:gap-y-7 lg:space-y-0"
         >
-          <option value="featured">Featured</option>
-          <option value="date-desc">Newest First</option>
-          <option value="date-asc">Oldest First</option>
-        </select>
-      </div>
-
-      {/* Project Grid */}
-      <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 w-full">
-        {sortedProjects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
-      </div>
-    </div>
-  );
-};
+          {row.map((group) => (
+            <section
+              key={group.category}
+              aria-labelledby={`${group.category}-heading`}
+              className={`min-w-0 lg:grid lg:[grid-row:span_var(--rows)] lg:grid-rows-subgrid ${sectionSpan[group.columns]}`}
+            >
+              <h2 id={`${group.category}-heading`} className="mb-3 text-[22px] leading-tight lg:-mb-4">
+                {group.heading}
+              </h2>
+              <div
+                className={`grid grid-cols-1 gap-x-5 gap-y-7 md:grid-cols-2 lg:[grid-row:span_var(--card-rows)] lg:grid-rows-subgrid ${cardColumns[group.columns]}`}
+              >
+                {group.projects.map((project) => (
+                  <ProjectCard key={project.id} project={project} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      );
+    })}
+  </div>
+);

@@ -3,14 +3,12 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "../components/ThemeToggle";
-import resume_pdf from "../../public/AbhiAlderman_Resume.pdf"
+import { externalLinks } from "../data/links";
 
-const navItems = [
+const navItems: { name: string; href: string; homeHref?: string }[] = [
     {name: "Home", href: "#home", homeHref: "/"},
     {name: "Projects", href: "#projects", homeHref: "/#projects"},
-    {name: "Resume", href: resume_pdf},
-    {name: "LinkedIn", href: "https://www.linkedin.com/in/abhialderman/"},
-    {name: "GitHub", href: "https://github.com/AbhiAlderman"},
+    ...externalLinks,
 ]
 
 export const NavBar = () => {
@@ -39,7 +37,7 @@ export const NavBar = () => {
             <a className="text-xl font-bold flex items-center hover:opacity-80 transition-opacity" href={isHomePage ? "#home" : "/"}>
                 <span className="relative z-10">
                     <span className="text-foreground">Abhi</span>
-                    <span className="text-primary ml-2">Alderman</span>
+                    <span className="text-accent ml-2">Alderman</span>
                 </span>
             </a>
 
@@ -52,7 +50,7 @@ export const NavBar = () => {
                         <a
                             key={key}
                             href={finalHref}
-                            className="text-foreground/70 hover:text-accent font-medium transition-colors duration-300"
+                            className="text-foreground hover:text-accent font-medium transition-colors duration-300"
                             target={isExternal ? '_blank' : undefined}
                             rel={isExternal ? 'noopener noreferrer' : undefined}
                         >
@@ -88,7 +86,7 @@ export const NavBar = () => {
                             <a
                                 key={key}
                                 href={finalHref}
-                                className="text-foreground/80 hover:text-accent font-medium transition-colors duration-300 text-center"
+                                className="text-foreground hover:text-accent font-medium transition-colors duration-300 text-center"
                                 onClick={() => setIsMenuOpen(false)}
                                 target={isExternal ? '_blank' : undefined}
                                 rel={isExternal ? 'noopener noreferrer' : undefined}

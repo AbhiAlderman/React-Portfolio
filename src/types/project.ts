@@ -1,8 +1,18 @@
+export type ProjectCategory = 'games' | 'robotics' | 'software';
+
+export interface ProjectGroup {
+  category: ProjectCategory;
+  heading: string;
+  columns: 1 | 2 | 3 | 4;        // Desktop width out of 4. Groups that add up to 4 share a row.
+}
+
 export interface Project {
   id: string;                    // URL-safe identifier (e.g., "robotics-arm")
   title: string;                 // Display name
   description: string;           // Brief description for card
-  image: string;                 // Imported image path
+  category: ProjectCategory;     // Which home page group the project appears in
+  image: string;                 // Imported still image (also shown before the clip plays)
+  clip?: string;                 // Optional: Short looping video for the card
   tags: string[];                // Skill tags (e.g., ["Java", "Python", "Robotics"])
   displayDate: string;          // Non-standard date for display (e.g., "Spring 2023")
   effectiveDate: string ;         // Standard date for sorting (e.g., "2023-05-15")

@@ -32,9 +32,9 @@ export const ThemeToggle = () => {
             onClick={toggleTheme}
             className={cn(
                 "p-2 rounded-md",
-                "text-foreground/70 hover:text-accent",
+                "text-foreground hover:text-accent",
                 "transition-colors duration-300",
-                "focus:outline-none focus:ring-2 focus:ring-primary"
+                "focus:outline-none focus:ring-2 focus:ring-accent"
             )}
             aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
         >

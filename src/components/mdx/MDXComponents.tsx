@@ -23,12 +23,12 @@ export const mdxComponents: MDXComponents = {
   ul: ({ children }) => <ul className="mb-4 pl-6 list-disc space-y-2 text-foreground">{children}</ul>,
   ol: ({ children }) => <ol className="mb-4 pl-6 list-decimal space-y-2 text-foreground">{children}</ol>,
   a: ({ href, children }) => (
-    <a href={href} className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">
+    <a href={href} className="text-accent underline underline-offset-2" target="_blank" rel="noopener noreferrer">
       {children}
     </a>
   ),
   blockquote: ({ children }) => (
-    <blockquote className="border-l-4 border-primary pl-4 italic my-6 text-foreground/70">
+    <blockquote className="border-l-4 border-primary pl-4 italic my-6 text-muted">
       {children}
     </blockquote>
   ),

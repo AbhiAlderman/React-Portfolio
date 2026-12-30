@@ -3,5 +3,5 @@ interface TagProps {
 }
 
 export const Tag = ({ children }: TagProps) => (
-  <span className="bg-primary px-2 py-0.5 text-sm text-primary-foreground">{children}</span>
+  <span className="bg-secondary px-2 py-0.5 text-sm text-secondary-foreground">{children}</span>
 );

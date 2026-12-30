@@ -28,34 +28,35 @@
 }
 
 @layer base {
-  /* Colors: Carmine + Helvetia Blue, Wada Sanzo combination 39
-     https://www.wada-sanzo-colors.com/combination/classic/39 */
+  /* Adapted from Wada Sanzo combination 221: Carmine Red, Neutral Gray and Black. */
   :root {
-    --background: #ffffff;
-    --foreground: #005b8d;            /* Text - Helvetia Blue */
-    --muted: #1f6f9b;                 /* Dates, descriptions, captions */
-    --brand: #cc1236;                 /* Name label - Carmine, same in both modes */
+    --background: #faf9f6;
+    --foreground: #232423;
+    --muted: #555b59;
+    --brand: #a10b2b;
     --brand-foreground: #ffffff;
-    --primary: #005b8d;               /* Tags and buttons - Helvetia Blue */
+    --primary: var(--brand);
     --primary-foreground: #ffffff;
-    --secondary: #f8dee3;             /* Pale carmine */
-    --secondary-foreground: #005b8d;
-    --accent: #cc1236;                /* Links, underlines, hover - Carmine */
+    --secondary: #eeede9;
+    --secondary-foreground: #50544f;
+    --accent: var(--brand);
     --accent-foreground: #ffffff;
-    --border: #c7dbe6;
-    --card: #f0f5f8;
+    --border: #d6dbd7;
+    --card: #f0f1ed;
   }
 
   .dark {
-    --background: #151515;
-    --foreground: #f2f2f2;
-    --muted: #bdbdbd;
-    --secondary: #f8dee3;
-    --secondary-foreground: #005b8d;
-    --accent: #f08a9d;                /* Carmine lightened so links stay readable on dark */
-    --accent-foreground: #151515;
-    --border: #3a3a3a;
-    --card: #222222;
+    --background: #181b1a;
+    --foreground: #f4f3ee;
+    --muted: #b6bfb9;
+    --primary: #ff98a7;
+    --primary-foreground: #181b1a;
+    --secondary: #252927;
+    --secondary-foreground: #bdc4bf;
+    --accent: #ff98a7;
+    --accent-foreground: #181b1a;
+    --border: #3a423e;
+    --card: #222825;
   }
 
   * {

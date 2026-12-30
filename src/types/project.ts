@@ -3,7 +3,6 @@ export type ProjectCategory = 'games' | 'robotics' | 'software';
 export interface ProjectGroup {
   category: ProjectCategory;
   heading: string;
-  columns: 1 | 2 | 3 | 4;        // Desktop width out of 4. Groups that add up to 4 share a row.
 }
 
 export interface Project {

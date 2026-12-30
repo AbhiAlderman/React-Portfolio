@@ -16,7 +16,7 @@ export const SiteHeader = () => (
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+          className="decoration-accent decoration-2 underline-offset-4 hover:text-accent hover:underline focus-visible:outline-accent"
         >
           {link.name}
         </a>

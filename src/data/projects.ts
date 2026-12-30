@@ -24,11 +24,11 @@ import secureDoorClip from '../assets/clips/secure-door.mp4';
 import discordBotImg from '../assets/clips/discord-bot.jpg';
 import personalPortfolioImg from '../assets/clips/personal-portfolio.jpg';
 
-// Home page groups, in display order. `columns` is the desktop width out of 4.
+// Home page groups, in display order.
 export const projectGroups: ProjectGroup[] = [
-  { category: 'games', heading: 'GameDev', columns: 4 },
-  { category: 'robotics', heading: 'Robotics & Hardware', columns: 3 },
-  { category: 'software', heading: 'Other', columns: 1 },
+  { category: 'games', heading: 'GameDev' },
+  { category: 'robotics', heading: 'Robotics & Hardware' },
+  { category: 'software', heading: 'Other' },
 ];
 
 export const projects: Project[] = [
@@ -53,7 +53,7 @@ export const projects: Project[] = [
     category: 'games',
     image: platmorferImg,
     clip: platmorferClip,
-    tags: ['GameDev', 'Godot', 'GDScript', 'Game Jam'],
+    tags: ['Godot', 'GDScript', 'Game Jam'],
     githubUrl: 'https://github.com/AbhiAlderman/Platformer-Board-Game',
     demoUrl: 'https://toastyfraud.itch.io/platmorfer',
     demoButtonText: 'Play Demo',
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     category: 'games',
     image: bubbleBouncerImg,
     clip: bubbleBouncerClip,
-    tags: ['GameDev', 'Godot', 'GDScript', 'Game Jam'],
+    tags: ['Godot', 'GDScript', 'Game Jam'],
     githubUrl: 'https://github.com/AbhiAlderman/Bubble-Arcade-Game',
     demoUrl: 'https://toastyfraud.itch.io/bubble-bouncer',
     demoButtonText: 'Play Demo',
@@ -111,7 +111,7 @@ export const projects: Project[] = [
     category: 'games',
     image: powerLeapImg,
     clip: powerLeapClip,
-    tags: ['GameDev', 'Godot', 'GDScript', 'Game Jam'],
+    tags: ['Godot', 'GDScript', 'Game Jam'],
     githubUrl: 'https://github.com/dangjase/kenney-jam-2025',
     demoUrl: 'https://toastyfraud.itch.io/power-leap',
     demoButtonText: 'Play Demo',
@@ -126,7 +126,7 @@ export const projects: Project[] = [
     category: 'games',
     image: lightsCameraDungeonImg,
     clip: lightsCameraDungeonClip,
-    tags: ['Graphics', 'Godot', 'GameDev', 'GDScript'],
+    tags: ['Graphics', 'Godot', 'GDScript'],
     githubUrl: 'https://github.com/draynr/Lights_Camera_Dungeon',
     demoUrl: 'https://toastyfraud.itch.io/lights-camera-dungeon',
     demoButtonText: 'Play Demo',
@@ -140,7 +140,7 @@ export const projects: Project[] = [
     description: 'Online Portfolio to view my past projects and experience. I\'ve made quite a few!',
     category: 'software',
     image: personalPortfolioImg,
-    tags: ['Javascript', 'HTML', 'CSS', 'React', 'Astro'],
+    tags: ['React', 'Astro'],
     githubUrl: 'https://github.com/AbhiAlderman/Portfolio',
     displayDate: '2023 - Present',
     institution: 'Personal Project',

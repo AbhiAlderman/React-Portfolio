@@ -14,7 +14,7 @@ export const ProjectCard = ({ project }: ProjectCardProps) => (
     </div>
     <div className="pt-2.5">
       <div className="flex items-baseline justify-between gap-3">
-        <h3 className="text-lg leading-tight decoration-2 underline-offset-[3px] group-hover:underline">
+        <h3 className="text-lg leading-tight group-hover:text-accent group-focus-within:text-accent">
           {/* The link stretches over the whole card */}
           <Link to={`/projects/${project.id}`} className="outline-none after:absolute after:inset-0">
             {project.title}

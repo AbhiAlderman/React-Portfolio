@@ -21,7 +21,7 @@ export const ProjectImage = ({ src, alt, caption, maxWidth = 'medium' }: Project
         loading="lazy"
       />
       {caption && (
-        <figcaption className="text-center text-sm italic text-foreground/60 mt-2">
+        <figcaption className="text-center text-sm italic text-muted mt-2">
           {caption}
         </figcaption>
       )}

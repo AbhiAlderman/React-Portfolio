@@ -1,25 +1,44 @@
-import type { Project } from '../types/project';
+import type { Project, ProjectGroup } from '../types/project';
 
-// Import all project images
-import animatronicEyesImg from '../assets/Visuals/Animatronic-Eyes/eyesproto.gif';
-import benchmarkKukaImg from '../assets/Visuals/Benchmark-Kuka/toolpick.gif';
-import berkeleyArmImg from '../assets/Visuals/Berkeley-Arm/pick_and_place.gif';
-import bubbleBouncerImg from '../assets/Visuals/Bubble-Bouncer/demo.gif';
-import cloyneDoorImg from '../assets/Visuals/Cloyne-Door/doorVid.gif';
-import discordBotImg from '../assets/Visuals/Discord-Chatbot/discordDemo.png';
-import frcImg from '../assets/Visuals/FRC/2020/robotHoops.gif';
-import lightsCameraDungeonImg from '../assets/Visuals/Lights-Camera-Dungeon/damaged.gif';
-import portfolioImg from '../assets/Visuals/Portfolio/frontpage.png';
-import platmorferImg from '../assets/Visuals/Platmorfer/title_gif.gif';
-import powerLeapImg from '../assets/Visuals/Power-Leap/thumbnail_small.png';
-import ribbonRobotImg from '../assets/Visuals/Ribbon-Robot/Ribbon-Robot.gif';
+// Card clips and the still shown before each one plays
+import animatronicEyesImg from '../assets/clips/animatronic-eyes.jpg';
+import animatronicEyesClip from '../assets/clips/animatronic-eyes.mp4';
+import bubbleBouncerImg from '../assets/clips/bubble-bouncer.jpg';
+import bubbleBouncerClip from '../assets/clips/bubble-bouncer.mp4';
+import firstRoboticsImg from '../assets/clips/first-robotics.jpg';
+import firstRoboticsClip from '../assets/clips/first-robotics.mp4';
+import kukaArmImg from '../assets/clips/kuka-arm.jpg';
+import kukaArmClip from '../assets/clips/kuka-arm.mp4';
+import lightsCameraDungeonImg from '../assets/clips/lights-camera-dungeon.jpg';
+import lightsCameraDungeonClip from '../assets/clips/lights-camera-dungeon.mp4';
+import platmorferImg from '../assets/clips/platmorfer.jpg';
+import platmorferClip from '../assets/clips/platmorfer.mp4';
+import powerLeapImg from '../assets/clips/power-leap.jpg';
+import powerLeapClip from '../assets/clips/power-leap.mp4';
+import ribbonRobotImg from '../assets/clips/ribbon-robot.jpg';
+import ribbonRobotClip from '../assets/clips/ribbon-robot.mp4';
+import robotBlockStackerImg from '../assets/clips/robot-block-stacker.jpg';
+import robotBlockStackerClip from '../assets/clips/robot-block-stacker.mp4';
+import secureDoorImg from '../assets/clips/secure-door.jpg';
+import secureDoorClip from '../assets/clips/secure-door.mp4';
+import discordBotImg from '../assets/clips/discord-bot.jpg';
+import personalPortfolioImg from '../assets/clips/personal-portfolio.jpg';
+
+// Home page groups, in display order.
+export const projectGroups: ProjectGroup[] = [
+  { category: 'games', heading: 'GameDev' },
+  { category: 'robotics', heading: 'Robotics & Hardware' },
+  { category: 'software', heading: 'Other' },
+];
 
 export const projects: Project[] = [
   {
     id: 'animatronic-eyes',
     title: 'Animatronic Eyes',
     description: '3D printed eyes that detects and follows faces using an ESP32 microcontroller equipped with a camera and a live webserver.',
+    category: 'robotics',
     image: animatronicEyesImg,
+    clip: animatronicEyesClip,
     tags: ['ESP32', 'KiCAD', 'TinkerCAD', 'Robotics'],
     githubUrl: 'https://github.com/AbhiAlderman/Animatronic-Eyes',
     displayDate: 'Spring 2022',
@@ -31,8 +50,10 @@ export const projects: Project[] = [
     id: 'platmorfer',
     title: 'Platmorfer',
     description: 'Game I made in 2 weeks for a game jam. Difficult Platformer with power-up mechanics.',
+    category: 'games',
     image: platmorferImg,
-    tags: ['GameDev', 'Godot', 'GDScript', 'Game Jam'],
+    clip: platmorferClip,
+    tags: ['Godot', 'GDScript', 'Game Jam'],
     githubUrl: 'https://github.com/AbhiAlderman/Platformer-Board-Game',
     demoUrl: 'https://toastyfraud.itch.io/platmorfer',
     demoButtonText: 'Play Demo',
@@ -44,7 +65,9 @@ export const projects: Project[] = [
     id: 'robot-block-stacker',
     title: 'Robot Block Stacker',
     description: 'Robotic arm that autonomously stacked wooden blocks using computer vision.',
-    image: berkeleyArmImg,
+    category: 'robotics',
+    image: robotBlockStackerImg,
+    clip: robotBlockStackerClip,
     tags: ['ROS', 'Python', 'Vision', 'Robotics'],
     githubUrl: 'https://github.com/AbhiAlderman/106a_Project',
     displayDate: 'December 2023',
@@ -58,8 +81,10 @@ export const projects: Project[] = [
     id: 'bubble-bouncer',
     title: 'Bubble Bouncer',
     description: 'Game I made in 3 days for a game jam. Bounce on bubbles while avoiding obstacles to get a high score.',
+    category: 'games',
     image: bubbleBouncerImg,
-    tags: ['GameDev', 'Godot', 'GDScript', 'Game Jam'],
+    clip: bubbleBouncerClip,
+    tags: ['Godot', 'GDScript', 'Game Jam'],
     githubUrl: 'https://github.com/AbhiAlderman/Bubble-Arcade-Game',
     demoUrl: 'https://toastyfraud.itch.io/bubble-bouncer',
     demoButtonText: 'Play Demo',
@@ -71,7 +96,9 @@ export const projects: Project[] = [
     id: 'benchmark-electronics-kuka-robot-arm',
     title: 'Benchmark Electronics KUKA Robot Arm',
     description: 'KUKA Robotic Arm that autonomously switches tools, picks up brushes, deburrs product surfaces and holes, and picks / racks products.',
-    image: benchmarkKukaImg,
+    category: 'robotics',
+    image: kukaArmImg,
+    clip: kukaArmClip,
     tags: ['KUKA', 'Automation', 'Robotics'],
     displayDate: 'Summer 2021',
     institution: 'Benchmark Electronics',
@@ -81,8 +108,10 @@ export const projects: Project[] = [
     id: 'power-leap',
     title: 'Power Leap',
     description: 'Game Jam submission for the Kenny Game Jam. Heavily inspired by Jump King. Leap to the top!',
+    category: 'games',
     image: powerLeapImg,
-    tags: ['GameDev', 'Godot', 'GDScript', 'Game Jam'],
+    clip: powerLeapClip,
+    tags: ['Godot', 'GDScript', 'Game Jam'],
     githubUrl: 'https://github.com/dangjase/kenney-jam-2025',
     demoUrl: 'https://toastyfraud.itch.io/power-leap',
     demoButtonText: 'Play Demo',
@@ -94,8 +123,10 @@ export const projects: Project[] = [
     id: 'lights-camera-dungeon',
     title: 'Lights, Camera, Dungeon!',
     description: 'Game I made with 3 other students for the Computer Graphics class at UC Berkeley. Top down roguelike with power ups, enemies, and a final boss',
+    category: 'games',
     image: lightsCameraDungeonImg,
-    tags: ['Graphics', 'Godot', 'GameDev', 'GDScript'],
+    clip: lightsCameraDungeonClip,
+    tags: ['Graphics', 'Godot', 'GDScript'],
     githubUrl: 'https://github.com/draynr/Lights_Camera_Dungeon',
     demoUrl: 'https://toastyfraud.itch.io/lights-camera-dungeon',
     demoButtonText: 'Play Demo',
@@ -107,8 +138,9 @@ export const projects: Project[] = [
     id: 'personal-portfolio',
     title: 'Personal Portfolio',
     description: 'Online Portfolio to view my past projects and experience. I\'ve made quite a few!',
-    image: portfolioImg,
-    tags: ['Javascript', 'HTML', 'CSS', 'React', 'Astro'],
+    category: 'software',
+    image: personalPortfolioImg,
+    tags: ['React', 'Astro'],
     githubUrl: 'https://github.com/AbhiAlderman/Portfolio',
     displayDate: '2023 - Present',
     institution: 'Personal Project',
@@ -118,7 +150,9 @@ export const projects: Project[] = [
     id: 'automatic-secure-door',
     title: 'Automatic Secure Door',
     description: 'Automated Door that could be opened using a Berkeley student ID card for verified members living at Cloyne Court.',
-    image: cloyneDoorImg,
+    category: 'robotics',
+    image: secureDoorImg,
+    clip: secureDoorClip,
     tags: ['Arduino', 'Automation'],
     githubUrl: 'https://github.com/AbhiAlderman/RFID_Access_Controller',
     displayDate: 'December 2022',
@@ -129,6 +163,7 @@ export const projects: Project[] = [
     id: 'discord-music-bot',
     title: 'Discord Music Bot',
     description: 'Discord Bot capable of searching Youtube and SoundCloud to play requesting music onto the user\'s voice channel.',
+    category: 'software',
     image: discordBotImg,
     tags: ['Python', 'AWS', 'Linux'],
     githubUrl: 'https://github.com/AbhiAlderman/Discord-Music-Bot',
@@ -140,7 +175,9 @@ export const projects: Project[] = [
     id: 'ribbon-cutting-robot',
     title: 'Ribbon-Cutting Robot',
     description: 'Small four-wheeled robot used to cut the ribbon for the Bay Area Science Festival in 2019.',
+    category: 'robotics',
     image: ribbonRobotImg,
+    clip: ribbonRobotClip,
     tags: ['Java', 'Automation', 'Robotics'],
     displayDate: '2019',
     institution: 'Ygnacio Valley High School',
@@ -150,7 +187,9 @@ export const projects: Project[] = [
     id: 'first-robotics-competition',
     title: 'FIRST Robotics Competition',
     description: 'Competed in the FIRST Robotics Competition in High School from 2018 - 2020.',
-    image: frcImg,
+    category: 'robotics',
+    image: firstRoboticsImg,
+    clip: firstRoboticsClip,
     tags: ['Java', 'Vision', 'Automation', 'Robotics'],
     githubUrl: 'https://github.com/AbhiAlderman/Ygnacio-Valley-High-School-FRC-2018-Code',
     displayDate: '2017-2020',

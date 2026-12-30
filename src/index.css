@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/* Stand-in for Arial Black. Browsers only download it on devices without Arial Black, such as phones. */
+@font-face {
+  font-family: "Archivo Black";
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/archivo-black@5.3.1/latin-400-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
 @theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -11,73 +19,44 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
   --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
 
-  /* Custom animations */
-  --animate-fade-in: fade-in 0.7s ease-in forwards;
-  --animate-fade-in-delay-1: fade-in 0.7s ease-in forwards 0.2s;
-  --animate-fade-in-delay-2: fade-in 0.7s ease-in forwards 0.4s;
-  --animate-fade-in-delay-3: fade-in 0.7s ease-in forwards 0.6s;
-  --animate-scale-fade-in: scale-fade-in 1.2s ease-out forwards;
-
-  @keyframes fade-in {
-    0% {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes scale-fade-in {
-    0% {
-      opacity: 0;
-      transform: scale(0.85);
-    }
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  @keyframes gradient-shift {
-    0%, 100% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-  }
+  --font-sans: Arial, Arimo, "Liberation Sans", sans-serif;
+  --font-heading: "Arial Black", "Archivo Black", Arial, sans-serif;
 }
 
 @layer base {
+  /* Adapted from Wada Sanzo combination 221: Carmine Red, Neutral Gray and Black. */
   :root {
-    /* Light Mode Color Palette */
-    --background: hsl(150, 100%, 99.4%);      /* Main page background - very light greenish white (#fdfffc) */
-    --foreground: hsl(0, 0%, 10%);            /* Primary text color - very dark gray/black */
-    --accent: hsl(149, 46%, 50%);            /* Primary brand color - bright green (#4cb944) */
-    --accent-foreground: hsl(0, 0%, 98%);    /* Text on primary - very light */
-    --secondary: hsl(55, 82%, 79%);           /* Secondary brand color - light yellow (#f5ee9e) */
-    --secondary-foreground: hsl(0, 0%, 10%);  /* Text on secondary - very dark */
-    --primary: hsl(210, 67%, 43%);             /* Accent color - blue (#246eb9) */
-    --primary-foreground: hsl(0, 0%, 98%);     /* Text on accent - very light */
-    --border: hsl(150, 20%, 85%);             /* Border and divider color - light gray-green */
-    --card: hsl(150, 40%, 96%);               /* Card and panel backgrounds - slightly darker than background */
+    --background: #faf9f6;
+    --foreground: #232423;
+    --muted: #555b59;
+    --brand: #a10b2b;
+    --brand-foreground: #ffffff;
+    --primary: var(--brand);
+    --primary-foreground: #ffffff;
+    --secondary: #eeede9;
+    --secondary-foreground: #50544f;
+    --accent: var(--brand);
+    --accent-foreground: #ffffff;
+    --border: #d6dbd7;
+    --card: #f0f1ed;
   }
 
   .dark {
-    /* Dark Mode Color Palette */
-    --background: hsl(0, 0%, 8.24%);          /* Main page background - very dark gray */
-    --foreground: hsl(0, 0%, 95%);            /* Primary text color - very light gray */
-    --primary: hsl(223.3, 53.49%, 57.84%);    /* Primary brand color - purple-ish blue */
-    --primary-foreground: hsl(0, 0%, 98%);    /* Text on primary - very light */
-    --secondary: hsl(210, 45%, 62%);          /* Secondary brand color - lighter blue */
-    --secondary-foreground: hsl(0, 0%, 10%);  /* Text on secondary - very dark (better contrast) */
-    --accent: hsl(188, 59%, 83%);         /* Accent color - very light gray (almost white) */
-    --accent-foreground: hsl(0, 0%, 8%);      /* Text on accent - very dark neutral gray */
-    --border: hsl(223, 15%, 25%);             /* Border and divider - matches primary hue */
-    --card: hsl(223, 8%, 14%);                /* Card backgrounds - slightly lighter with blue tint */
+    --background: #181b1a;
+    --foreground: #f4f3ee;
+    --muted: #b6bfb9;
+    --primary: #ff98a7;
+    --primary-foreground: #181b1a;
+    --secondary: #252927;
+    --secondary-foreground: #bdc4bf;
+    --accent: #ff98a7;
+    --accent-foreground: #181b1a;
+    --border: #3a423e;
+    --card: #222825;
   }
 
   * {
@@ -90,35 +69,15 @@
 
   body {
     @apply bg-background text-foreground transition-colors duration-300;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    @apply font-sans;
     font-feature-settings: "rlig" 1, "calt" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     position: relative;
   }
 
-  body::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: -1;
-    background: linear-gradient(
-      120deg,
-      hsl(var(--background)),
-      hsl(var(--card)),
-      hsl(var(--background)),
-      hsl(var(--card))
-    );
-    background-size: 300% 300%;
-    animation: gradient-shift 20s ease infinite;
-    opacity: 0.6;
-  }
-
   h1, h2, h3, h4, h5, h6 {
-    @apply text-foreground font-semibold;
+    @apply text-foreground font-heading font-black;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -156,11 +115,6 @@
 
 @utility card-hover {
   @apply transition-all duration-300 hover:scale-[1.02] hover:shadow-lg;
-}
-
-@utility custom-button {
-  @apply px-6 py-3 rounded-lg bg-primary text-primary-foreground font-medium
-         transition-all duration-300 hover:shadow-lg hover:scale-105 active:scale-95;
 }
 
 @utility prose-custom {

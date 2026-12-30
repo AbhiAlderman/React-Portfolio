@@ -1,30 +1,11 @@
-import { NavBar } from "../components/NavBar";
-import { Hero } from "../components/Hero";
-import { ProjectGrid } from "../components/ProjectGrid";
+import { ProjectGrid } from '../components/ProjectGrid';
+import { SiteHeader } from '../components/SiteHeader';
 
-export const Home = () => {
-  return (
-    <div className="min-h-screen">
-      {/* Navbar */}
-      <NavBar />
-
-      {/* Hero Section */}
-      <Hero />
-
-      {/* Projects Section */}
-      <section id="projects" className="min-h-[80vh] py-20 px-4">
-        <div className="container">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
-            Projects
-          </h2>
-          <p className="text-center text-foreground/70 mb-6 max-w-2xl mx-auto">
-            Here are some of my professional, academic, and personal projects.
-          </p>
-          <ProjectGrid />
-        </div>
-      </section>
-
-      {/* Footer - Coming later */}
-    </div>
-  );
-};
+export const Home = () => (
+  <div className="mx-auto min-h-screen max-w-[1480px] px-[18px] pb-15 md:px-10">
+    <SiteHeader />
+    <main id="projects" className="pt-1.5">
+      <ProjectGrid />
+    </main>
+  </div>
+);

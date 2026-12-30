@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { MDXProvider } from '@mdx-js/react';
 import { mdxComponents } from '../components/mdx/MDXComponents';
 import { NavBar } from '../components/NavBar';
+import { Tag } from '../components/Tag';
 import { projects } from '../data/projects';
 import { ProjectLinks } from '../components/mdx/ProjectLinks';
 
@@ -13,6 +14,11 @@ export const ProjectDetail = () => {
   const [notFound, setNotFound] = useState(false);
 
   const project = projects.find(p => p.id === id);
+
+  // Start at the top, even when the visitor had scrolled down the home page
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [id]);
 
   useEffect(() => {
     const loadMDX = async () => {
@@ -38,16 +44,14 @@ export const ProjectDetail = () => {
         <header className="mb-12 text-center">
           <h1 className="text-5xl font-bold mb-4">{project.title}</h1>
           {project.tags && (
-            <div className="flex flex-wrap gap-2 justify-center">
+            <div className="mb-4 flex flex-wrap justify-center gap-1.5">
               {project.tags.map((tag: string) => (
-                <span key={tag} className="px-3 py-1 rounded-full text-xs font-medium bg-primary text-primary-foreground mb-4">
-                  {tag}
-                </span>
+                <Tag key={tag}>{tag}</Tag>
               ))}
             </div>
           )}
           {(project.displayDate || project.institution) && (
-            <p className="text-sm text-foreground/60 mb-2">
+            <p className="text-sm text-muted mb-2">
               {[project.displayDate, project.institution].filter(Boolean).join(' • ')}
             </p>
           )}
